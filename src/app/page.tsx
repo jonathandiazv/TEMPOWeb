@@ -63,15 +63,15 @@ const week = [
 const faq = [
   {
     q: "Combien ça coûte ?",
-    a: "Pendant la phase pilote, TEMPO est gratuit pour votre restaurant. En échange, nous vous demandons simplement vos retours honnêtes pour améliorer l'outil.",
+    a: "Pendant la phase pilote, c'est gratuit pour votre restaurant. En échange, nous vous demandons simplement vos retours honnêtes pour améliorer l'outil.",
   },
   {
     q: "Mes clients doivent-ils télécharger une application ?",
     a: "Non. Ils scannent le QR code avec l'appareil photo de leur téléphone et la carte s'ouvre directement. Rien à installer, aucun compte à créer.",
   },
   {
-    q: "Est-ce que TEMPO remplace mes serveurs ?",
-    a: "Non, et c'est voulu. Chaque commande passe par un serveur qui la valide. TEMPO leur enlève les allers-retours inutiles, pour qu'ils aient plus de temps pour conseiller et soigner l'accueil.",
+    q: "Est-ce que ça remplace mes serveurs ?",
+    a: "Non, et c'est voulu. Chaque commande passe par un serveur qui la valide. Nous leur enlevons les allers-retours inutiles, pour qu'ils aient plus de temps pour conseiller et soigner l'accueil.",
   },
   {
     q: "Et pour les clients qui n'ont pas de téléphone ?",
@@ -83,7 +83,7 @@ const faq = [
   },
   {
     q: "Et si le réseau est mauvais en terrasse ?",
-    a: "TEMPO est conçu pour fonctionner avec une connexion faible et se reconnecte tout seul. Avant de démarrer, nous vérifions ensemble la couverture de votre salle et de votre terrasse.",
+    a: "L'outil est conçu pour fonctionner avec une connexion faible et se reconnecte tout seul. Avant de démarrer, nous vérifions ensemble la couverture de votre salle et de votre terrasse.",
   },
   {
     q: "Que deviennent les données de mes clients ?",
@@ -261,7 +261,7 @@ export default function Home() {
         {/* Votre première semaine */}
         <section id="semaine" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6">
           <h2 className="max-w-3xl text-3xl font-semibold sm:text-4xl">
-            Votre première semaine avec TEMPO.
+            Votre première semaine avec nous.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Ça va tenir en plein service ? Votre équipe va suivre ? Voici comment on s&apos;en assure,
@@ -296,9 +296,9 @@ export default function Home() {
                 Qui sommes-nous ? Deux fondateurs, dont un ancien serveur.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted">
-                TEMPO réunit celui qui construit l&apos;outil et celui qui a fait le service. Nous sommes
-                une jeune équipe et nous l&apos;assumons : c&apos;est nous qui venons installer TEMPO
-                chez vous, et c&apos;est nous qui décrochons quand vous appelez.
+                Nous sommes deux : celui qui construit l&apos;outil et celui qui a fait le service. Une
+                jeune équipe, et nous l&apos;assumons : c&apos;est nous qui venons l&apos;installer chez
+                vous, et c&apos;est nous qui décrochons quand vous appelez.
               </p>
             </div>
             <div className="divide-y divide-line border-y border-line">
@@ -312,12 +312,13 @@ export default function Home() {
                 />
                 <div>
                   <h3 className="text-2xl font-semibold">Jonathan Díaz-Vreys</h3>
-                  <p className="text-terra">Co-fondateur · construit TEMPO</p>
+                  <p className="text-terra">Co-fondateur · conçoit l&apos;outil</p>
                   <p className="mt-3 leading-relaxed text-muted">
-                    Jonathan conçoit TEMPO et vient l&apos;installer chez vous. Son métier : transformer
-                    une organisation complexe en informations simples, au bon moment. Ingénieur en
-                    alternance à Grenoble École de Management, il y crée les tableaux de bord utilisés
-                    chaque jour par plus de 350 personnes. Il parle cinq langues.
+                    C&apos;est lui qui construit l&apos;outil et vient l&apos;installer chez vous. Son métier :
+                    transformer une organisation complexe en informations simples, au bon moment.
+                    Ingénieur en alternance, en 5ᵉ année d&apos;études, à Grenoble École de Management :
+                    il y crée les tableaux de bord utilisés chaque jour par plus de 350 personnes. Il
+                    parle cinq langues.
                   </p>
                   <a
                     href="https://jonathandiazv.github.io/Jonathan-s-portfolio/"
@@ -330,18 +331,19 @@ export default function Home() {
                 </div>
               </article>
               <article className="flex flex-col gap-5 py-8 sm:flex-row">
-                <div
-                  aria-hidden="true"
-                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-terra font-display text-3xl font-semibold text-cream ring-4 ring-sand"
-                >
-                  JS
-                </div>
+                <Image
+                  src="/founders/juan.jpg"
+                  alt="Juan Serrano"
+                  width={96}
+                  height={96}
+                  className="h-24 w-24 shrink-0 rounded-full object-cover ring-4 ring-sand"
+                />
                 <div>
                   <h3 className="text-2xl font-semibold">Juan Serrano</h3>
                   <p className="text-terra">Co-fondateur · ancien serveur, relation restaurants</p>
                   <p className="mt-3 leading-relaxed text-muted">
                     Juan a travaillé en salle comme serveur : il connaît le coup de feu de l&apos;intérieur.
-                    C&apos;est lui qui fait le lien avec vous et votre équipe, et qui s&apos;assure que TEMPO
+                    C&apos;est lui qui fait le lien avec vous et votre équipe, et qui s&apos;assure que l&apos;outil
                     vous aide vraiment. Étudiant en économie et gestion à l&apos;Université de Strasbourg,
                     il connaît aussi le quotidien d&apos;une entreprise : factures, fournisseurs, stocks,
                     planning. Il parle français, espagnol et anglais.
@@ -368,7 +370,7 @@ export default function Home() {
                 Devenez restaurant pilote. <span className="text-saffron">C&apos;est gratuit.</span>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-cream/80">
-                Nous lançons TEMPO avec une poignée de restaurants que nous accompagnons de près. La phase
+                Nous démarrons avec une poignée de restaurants que nous accompagnons de près. La phase
                 pilote vous est offerte ; en échange, vos retours façonnent directement l&apos;outil.
               </p>
               <a
@@ -429,20 +431,20 @@ export default function Home() {
                   Appelez entre deux services, ou écrivez-nous : c&apos;est un fondateur qui répond. On
                   convient ensemble du démarrage de votre phase pilote.
                 </p>
-                <a
-                  href={contact.phoneHref}
-                  className="press mt-8 inline-flex items-center gap-3 font-display text-4xl font-semibold tabular-nums tracking-tight hover:underline sm:text-5xl"
-                >
-                  <PhoneIcon className="h-8 w-8 sm:h-10 sm:w-10" />
-                  {contact.phoneDisplay}
-                </a>
               </div>
               <div className="flex flex-col gap-3">
+                <a
+                  href={contact.phoneHref}
+                  className="press flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 font-medium text-ink hover:bg-sand"
+                >
+                  <PhoneIcon />
+                  Appeler
+                </a>
                 <a
                   href={contact.whatsappHref}
                   target="_blank"
                   rel="noopener"
-                  className="press flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 font-medium text-ink hover:bg-sand"
+                  className="press flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-medium ring-1 ring-cream/60 hover:bg-terra-dark"
                 >
                   <WhatsAppIcon />
                   Écrire sur WhatsApp
@@ -454,7 +456,10 @@ export default function Home() {
                   <MailIcon />
                   Envoyer un e-mail
                 </a>
-                <p className="break-all text-center text-sm">{contact.email}</p>
+                <p className="flex flex-col items-center gap-0.5 text-sm">
+                  <span className="tabular-nums">{contact.phoneDisplay}</span>
+                  <span className="break-all text-center">{contact.email}</span>
+                </p>
               </div>
             </div>
           </div>
