@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  /* Papier de carte de bistrot : fond crème choisi pour l'univers restaurant. */
+  --color-cream: #fbf6ee;
+  --color-sand: #f3e9da;
+  --color-ink: #231c18;
+  --color-muted: #63574f;
+  --color-line: #e6d9c6;
+  /* Terracotta assombri : ≥4.5:1 sur crème et sable, et texte crème lisible dessus. */
+  --color-terra: #a8421f;
+  --color-terra-dark: #873315;
+  --color-saffron: #e8ad3f;
+  --color-sage: #4f7a5e;
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-line) var(--color-cream);
+  accent-color: var(--color-terra);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terra);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Retour tactile sur tout ce qui se presse (Emil Kowalski : 0.97, ~160 ms, ease-out). */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Moment signature du hero : la commande arrive chez le serveur, puis passe en cuisine. */
+@keyframes notify-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+    filter: blur(4px);
+  }
+}
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    filter: blur(3px);
+  }
+}
+.notify-in {
+  animation: notify-in 520ms var(--ease-out) 450ms both;
+}
+.status-in {
+  animation: status-in 460ms var(--ease-out) 1250ms both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .press:active {
+    transform: none;
+  }
+  .notify-in,
+  .status-in {
+    animation-name: fade-only;
+    animation-duration: 300ms;
+  }
+  .pulse-soft {
+    animation: none;
+  }
+}
