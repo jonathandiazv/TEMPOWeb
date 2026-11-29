@@ -4,8 +4,27 @@ import { useEffect, useState } from "react";
 import { asset } from "@/lib/asset";
 
 const dishes = [
-  { id: "burger", label: "Burger maison", src: asset("/models/burger.glb") },
-  { id: "tarte", label: "Tarte du jour", src: asset("/models/tarte.glb") },
+  {
+    id: "pates",
+    label: "Tagliatelles",
+    alt: "Tagliatelles à la tomate, basilic et parmesan",
+    src: asset("/models/tagliatelles.glb"),
+    orbit: "20deg 58deg auto",
+  },
+  {
+    id: "tarte",
+    label: "Tarte chocolat",
+    alt: "Tarte au chocolat, framboises et copeaux",
+    src: asset("/models/tarte-chocolat.glb"),
+    orbit: "-30deg 60deg auto",
+  },
+  {
+    id: "margarita",
+    label: "Margarita",
+    alt: "Margarita au bord givré et citron vert",
+    src: asset("/models/margarita.glb"),
+    orbit: "15deg 78deg auto",
+  },
 ];
 
 declare module "react" {
@@ -35,7 +54,12 @@ export function Dish3D() {
           <model-viewer
             key={dish.id}
             src={dish.src}
-            alt={`${dish.label} en 3D`}
+            alt={`${dish.alt}, en 3D`}
+            camera-orbit={dish.orbit}
+            environment-image="neutral"
+            exposure="1.05"
+            shadow-softness="0.9"
+            loading="lazy"
             camera-controls=""
             auto-rotate=""
             ar=""
@@ -62,7 +86,7 @@ export function Dish3D() {
           <button
             key={d.id}
             onClick={() => setDish(d)}
-            className={`press rounded-full px-4 py-1.5 text-sm ${
+            className={`press rounded-full px-3.5 py-1.5 text-sm ${
               d.id === dish.id
                 ? "bg-terra text-cream"
                 : "bg-cream/90 text-ink ring-1 ring-line hover:bg-sand"
