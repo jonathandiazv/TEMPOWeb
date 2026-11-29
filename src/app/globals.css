@@ -99,6 +99,36 @@ details > summary::-webkit-details-marker {
   animation: status-in 460ms var(--ease-out) 1250ms both;
 }
 
+/* Barre d'action mobile : entre par le bas (ease-out), sort plus vite. */
+.sticky-cta {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 180ms ease;
+}
+.sticky-cta[data-show="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 220ms ease;
+}
+
+/* Menu mobile : part du bouton (origine en haut à droite). */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.menu-in {
+  transform-origin: top right;
+  animation: menu-in 180ms var(--ease-out);
+}
+
 @keyframes pulse-soft {
   0%,
   100% {
@@ -124,6 +154,13 @@ details > summary::-webkit-details-marker {
   }
   .press:active {
     transform: none;
+  }
+  .sticky-cta,
+  .sticky-cta[data-show="true"] {
+    transform: none;
+  }
+  .menu-in {
+    animation-name: fade-only;
   }
   .notify-in,
   .status-in {
