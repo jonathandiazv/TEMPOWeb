@@ -264,10 +264,10 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
           <div data-board data-morph className="absolute overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
             <div data-content className="p-6 text-ink">
               <div className="flex items-center justify-between">
-                <p className="font-display text-[34px] font-semibold">Cuisine</p>
+                <p className="font-display text-[34px] font-medium">Cuisine</p>
                 <p className="text-[18px] text-muted">Service du soir · 20:47</p>
               </div>
-              <div className="mt-5 grid grid-cols-3 gap-5 text-[17px] font-semibold uppercase tracking-wider">
+              <div className="mt-5 grid grid-cols-3 gap-5 text-[17px] font-medium">
                 <p className="text-terra">En attente</p>
                 <p className="text-[#b47a12]">En préparation</p>
                 <p className="text-sage">Prêt</p>
@@ -284,7 +284,7 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
             >
               <div data-content className="flex h-full flex-col justify-between p-3.5 text-ink">
                 <div>
-                  <p className="text-[16px] font-semibold">{tk.label[0]}</p>
+                  <p className="text-[16px] font-medium">{tk.label[0]}</p>
                   {tk.label.slice(1).map((x) => (
                     <p key={x} className={`text-[14px] ${x.startsWith("sans") ? "text-terra" : "text-muted"}`}>{x}</p>
                   ))}
@@ -299,11 +299,11 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
         <div data-enter className="absolute inset-0" style={{ opacity: 0 }}>
           <div data-card data-morph className="absolute overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
             <div data-content className="p-7 text-ink">
-              <p className="flex items-center gap-3 text-[20px] font-semibold text-terra">
+              <p className="flex items-center gap-3 text-[20px] font-medium text-terra">
                 <span className="h-3 w-3 rounded-full bg-terra" />
                 Nouvelle commande
               </p>
-              <p className="mt-2 font-display text-[34px] font-semibold">Table 12 · 3 plats</p>
+              <p className="mt-2 font-display text-[34px] font-medium">Table 12 · 3 plats</p>
               <div className="mt-5 flex gap-3 text-[19px]">
                 <span data-accept className="flex-1 rounded-2xl bg-sage py-3 text-center text-white">Accepter</span>
                 <span className="flex-1 rounded-2xl bg-sand py-3 text-center">Refuser</span>
@@ -317,8 +317,8 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
           <div data-phone data-morph className="absolute overflow-hidden border-solid shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]">
             <div data-content className="h-full text-ink">
               <div className="bg-terra px-6 pb-6 pt-10 text-cream">
-                <p className="text-[15px] uppercase tracking-widest">Table 12</p>
-                <p className="font-display text-[34px] font-semibold">Chez Lucie</p>
+                <p className="text-[15px] opacity-80">Table 12</p>
+                <p className="font-display text-[34px] font-medium">Chez Lucie</p>
               </div>
               <div className="space-y-3 p-4">
                 {[
@@ -327,7 +327,7 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
                   ["Tarte du jour", "8,00 €"],
                 ].map(([n, p]) => (
                   <div key={n} className="rounded-2xl bg-white p-4 ring-1 ring-[#e6d9c6]">
-                    <div className="flex justify-between text-[18px] font-semibold">
+                    <div className="flex justify-between text-[18px] font-medium">
                       <span>{n}</span>
                       <span className="tabular-nums">{p}</span>
                     </div>
@@ -372,7 +372,7 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
 
         {/* Nom + signature */}
         <div className="absolute inset-x-0 top-[575px] text-center">
-          <p className="font-display text-[132px] font-semibold leading-none tracking-[-0.03em] text-ink">
+          <p className="font-display text-[132px] font-medium leading-none tracking-[-0.03em] text-ink">
             {"tempo".split("").map((c, i) => (
               <span key={i} data-letter className="inline-block opacity-0">
                 {c}

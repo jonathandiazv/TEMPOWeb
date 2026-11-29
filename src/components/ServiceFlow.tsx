@@ -3,11 +3,11 @@
 function GuestScreen() {
   return (
     <div className="rounded-2xl bg-white p-3 ring-1 ring-line">
-      <p className="text-[11px] uppercase tracking-widest text-muted">Table 12 · votre panier</p>
+      <p className="text-xs text-muted">Table 12 · votre panier</p>
       <ul className="mt-2 space-y-1.5 text-sm">
         <li className="flex justify-between"><span>1 × Risotto aux cèpes</span><span className="tabular-nums">18,00 €</span></li>
         <li className="flex justify-between"><span>1 × Burger maison</span><span className="tabular-nums">16,50 €</span></li>
-        <li className="text-xs italic text-muted">« sans oignons, svp »</li>
+        <li className="text-xs text-muted">« sans oignons, svp »</li>
       </ul>
       <div className="mt-3 rounded-xl bg-ink py-2 text-center text-sm text-cream">Envoyer ma commande</div>
     </div>
@@ -17,11 +17,11 @@ function GuestScreen() {
 function WaiterScreen() {
   return (
     <div className="rounded-2xl bg-white p-3 ring-1 ring-line">
-      <p className="flex items-center gap-2 text-xs font-semibold text-terra">
+      <p className="flex items-center gap-2 text-xs font-medium text-terra">
         <span className="h-2 w-2 rounded-full bg-terra" />
         Nouvelle commande · il y a 12 s
       </p>
-      <p className="mt-1 font-semibold">Table 12 · 2 plats</p>
+      <p className="mt-1 font-medium">Table 12 · 2 plats</p>
       <p className="text-xs text-muted">Burger maison : sans oignons</p>
       <div className="mt-3 flex gap-2 text-sm">
         <span className="flex-1 rounded-xl bg-sage py-2 text-center text-white">Accepter</span>
@@ -33,9 +33,9 @@ function WaiterScreen() {
 
 function KitchenTicket() {
   return (
-    <div className="rounded-2xl bg-[#fffdf8] p-3 ring-1 ring-line">
+    <div className="rounded-2xl bg-paper p-3 ring-1 ring-line">
       <div className="flex items-baseline justify-between border-b border-dashed border-line pb-2">
-        <p className="font-semibold">Bon cuisine</p>
+        <p className="font-medium">Bon cuisine</p>
         <p className="text-xs tabular-nums text-muted">Table 12 · 20:47</p>
       </div>
       <ul className="space-y-1 py-2 text-sm">
@@ -72,11 +72,11 @@ const tableStyle: Record<string, string> = {
 function FloorScreen() {
   return (
     <div className="rounded-2xl bg-white p-3 ring-1 ring-line">
-      <p className="text-[11px] uppercase tracking-widest text-muted">Salle en direct</p>
+      <p className="text-xs text-muted">Salle en direct</p>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {tables.map((t) => (
           <div key={t.n} className={`rounded-xl px-2 py-2 text-center ${tableStyle[t.s]}`}>
-            <p className="text-sm font-semibold">T{t.n}</p>
+            <p className="text-sm font-medium">T{t.n}</p>
             <p className="text-[11px] tabular-nums">{"t" in t ? t.t : "Libre"}</p>
           </div>
         ))}
@@ -126,7 +126,7 @@ export function ServiceFlow() {
             <span className="tabular-nums">{i + 1}.</span>
             {s.who}
           </p>
-          <h3 className="mt-1 text-xl font-semibold">{s.title}</h3>
+          <h3 className="mt-1 text-xl font-medium">{s.title}</h3>
           <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
         </li>
       ))}

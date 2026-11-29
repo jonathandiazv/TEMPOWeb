@@ -159,9 +159,9 @@ export default function Home() {
           className="mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 pt-14 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pt-20"
         >
           <div>
-            <h1 className="text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl">
+            <h1 className="text-[2.6rem] font-medium leading-[1.05] sm:text-6xl">
               Vos clients commandent quand ils veulent.{" "}
-              <span className="text-terra">Vos serveurs gardent la main.</span>
+              <span className="text-terra">Vos serveurs gardent la main</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
               TEMPO, c&apos;est la commande à table par QR code : moins d&apos;allers-retours pour
@@ -193,9 +193,9 @@ export default function Home() {
         {/* Le coup de feu, en bons de commande */}
         <section className="bg-ink py-20 text-cream">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="max-w-2xl text-3xl font-semibold sm:text-4xl">
+            <h2 className="max-w-2xl text-3xl font-medium sm:text-4xl">
               Le coup de feu, vous connaissez.{" "}
-              <span className="text-saffron">La course, plus forcément.</span>
+              <span className="text-saffron">La course, plus forcément</span>
             </h2>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {tickets.map((t, i) => (
@@ -209,7 +209,7 @@ export default function Home() {
                     <span>{t.table}</span>
                     <span>{t.time}</span>
                   </div>
-                  <h3 className="mt-3 text-xl font-semibold">{t.title}</h3>
+                  <h3 className="mt-3 text-xl font-medium">{t.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{t.text}</p>
                 </article>
               ))}
@@ -219,8 +219,8 @@ export default function Home() {
 
         {/* Comment ça marche : les vrais écrans */}
         <section id="comment" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6">
-          <h2 className="max-w-3xl text-3xl font-semibold sm:text-4xl">
-            Comment ça marche ? Une commande, de la table à la cuisine.
+          <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">
+            Comment ça marche ? Une commande, de la table à la cuisine
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Voici ce que voit chacun, à chaque étape. Le serveur reste au milieu : rien ne part en
@@ -233,8 +233,8 @@ export default function Home() {
         <section className="bg-sand py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-14">
             <div className="md:order-2">
-              <h2 className="text-3xl font-semibold sm:text-4xl">
-                Donnez envie avant même la première bouchée.
+              <h2 className="text-3xl font-medium sm:text-4xl">
+                Donnez envie avant même la première bouchée
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted">
                 Vos plats phares peuvent apparaître en 3D sur la carte. Le client le fait tourner du bout
@@ -242,7 +242,7 @@ export default function Home() {
                 l&apos;assiette. Essayez ici, depuis votre téléphone.
               </p>
               <div className="mt-8 border-t border-line pt-6">
-                <h3 className="text-xl font-semibold">Un jeu pour patienter… et un dessert à gagner</h3>
+                <h3 className="text-xl font-medium">Un jeu pour patienter… et un dessert à gagner</h3>
                 <p className="mt-2 leading-relaxed text-muted">
                   En attendant leurs plats, les convives d&apos;une même table s&apos;affrontent dans un
                   petit quiz, chacun sur son téléphone. Celui qui bat le record du jour gagne l&apos;offre
@@ -261,8 +261,8 @@ export default function Home() {
 
         {/* Votre première semaine */}
         <section id="semaine" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6">
-          <h2 className="max-w-3xl text-3xl font-semibold sm:text-4xl">
-            Votre première semaine avec nous.
+          <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">
+            Votre première semaine avec nous
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
             Ça va tenir en plein service ? Votre équipe va suivre ? Voici comment on s&apos;en assure,
@@ -281,8 +281,8 @@ export default function Home() {
                     i === week.length - 1 ? "bg-terra" : "bg-ink"
                   }`}
                 />
-                <p className="text-sm font-medium tabular-nums text-terra">{w.day}</p>
-                <h3 className="mt-1 text-xl font-semibold">{w.title}</h3>
+                <p className="text-sm font-medium tabular-nums text-muted">{w.day}</p>
+                <h3 className="mt-1 text-xl font-medium">{w.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{w.text}</p>
               </li>
             ))}
@@ -293,8 +293,8 @@ export default function Home() {
         <section id="nous" className="scroll-mt-20 border-t border-line">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <h2 className="text-3xl font-semibold sm:text-4xl">
-                Qui sommes-nous ? Deux fondateurs, dont un ancien serveur.
+              <h2 className="text-3xl font-medium sm:text-4xl">
+                Qui sommes-nous ? Deux fondateurs, dont un ancien serveur
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted">
                 Nous sommes deux : celui qui construit l&apos;outil et celui qui a fait le service. Une
@@ -312,8 +312,8 @@ export default function Home() {
                   className="h-24 w-24 shrink-0 rounded-full object-cover ring-4 ring-sand"
                 />
                 <div>
-                  <h3 className="text-2xl font-semibold">Jonathan Díaz-Vreys</h3>
-                  <p className="text-terra">Co-fondateur · conçoit l&apos;outil</p>
+                  <h3 className="text-2xl font-medium">Jonathan Díaz-Vreys</h3>
+                  <p className="text-ink/70">Co-fondateur · conçoit l&apos;outil</p>
                   <p className="mt-3 leading-relaxed text-muted">
                     C&apos;est lui qui construit l&apos;outil et vient l&apos;installer chez vous. Son métier :
                     transformer une organisation complexe en informations simples, au bon moment.
@@ -340,8 +340,8 @@ export default function Home() {
                   className="h-24 w-24 shrink-0 rounded-full object-cover ring-4 ring-sand"
                 />
                 <div>
-                  <h3 className="text-2xl font-semibold">Juan Serrano</h3>
-                  <p className="text-terra">Co-fondateur · ancien serveur, relation restaurants</p>
+                  <h3 className="text-2xl font-medium">Juan Serrano</h3>
+                  <p className="text-ink/70">Co-fondateur · ancien serveur, relation restaurants</p>
                   <p className="mt-3 leading-relaxed text-muted">
                     Juan a travaillé en salle comme serveur : il connaît le coup de feu de l&apos;intérieur.
                     C&apos;est lui qui fait le lien avec vous et votre équipe, et qui s&apos;assure que l&apos;outil
@@ -367,8 +367,8 @@ export default function Home() {
         <section className="bg-ink py-24 text-cream">
           <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-2">
             <div>
-              <h2 className="text-3xl font-semibold sm:text-4xl">
-                Devenez restaurant pilote. <span className="text-saffron">C&apos;est gratuit.</span>
+              <h2 className="text-3xl font-medium sm:text-4xl">
+                Devenez restaurant pilote. <span className="text-saffron">C&apos;est gratuit</span>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-cream/80">
                 Nous démarrons avec une poignée de restaurants que nous accompagnons de près. La phase
@@ -376,7 +376,7 @@ export default function Home() {
               </p>
               <a
                 href="#contact"
-                className="press mt-8 inline-block rounded-full bg-saffron px-7 py-3.5 font-medium text-ink hover:bg-[#f0bd5a]"
+                className="press mt-8 inline-block rounded-full bg-saffron px-7 py-3.5 font-medium text-ink hover:bg-saffron-light"
               >
                 {PRIMARY_CTA}
               </a>
@@ -391,7 +391,7 @@ export default function Home() {
                 <li key={t} className="flex gap-3">
                   <Check />
                   <div>
-                    <p className="font-semibold">{t}</p>
+                    <p className="font-medium">{t}</p>
                     <p className="text-cream/75">{d}</p>
                   </div>
                 </li>
@@ -402,7 +402,7 @@ export default function Home() {
 
         {/* FAQ */}
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-24 sm:px-6">
-          <h2 className="text-3xl font-semibold sm:text-4xl">Vos questions, nos réponses.</h2>
+          <h2 className="text-3xl font-medium sm:text-4xl">Vos questions, nos réponses</h2>
           <div className="mt-10 divide-y divide-line border-y border-line">
             {faq.map((f) => (
               <details key={f.q} className="group py-5">
@@ -410,7 +410,7 @@ export default function Home() {
                   {f.q}
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-6 w-6 shrink-0 text-terra transition-transform duration-200 ease-(--ease-out) group-open:rotate-45"
+                    className="h-6 w-6 shrink-0 text-muted transition-transform duration-200 ease-(--ease-out) group-open:rotate-45"
                     aria-hidden="true"
                   >
                     <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -427,7 +427,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl rounded-[2rem] bg-terra px-6 py-14 text-cream sm:px-14 sm:py-16">
             <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
               <div>
-                <h2 className="text-3xl font-semibold sm:text-5xl">Parlons de votre restaurant.</h2>
+                <h2 className="text-3xl font-medium sm:text-5xl">Parlons de votre restaurant</h2>
                 <p className="mt-4 max-w-lg text-lg leading-relaxed">
                   Appelez entre deux services, ou écrivez-nous : c&apos;est un fondateur qui répond. On
                   convient ensemble du démarrage de votre phase pilote.

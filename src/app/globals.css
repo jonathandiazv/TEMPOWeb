@@ -11,6 +11,8 @@
   --color-terra: #a8421f;
   --color-terra-dark: #873315;
   --color-saffron: #e8ad3f;
+  --color-saffron-light: #f0bd5a;
+  --color-paper: #fffdf8;
   --color-sage: #4f7a5e;
 
   --font-display: var(--font-display), Georgia, serif;
