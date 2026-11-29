@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     type: "website",
   },
+  // Empêche Safari (iPhone) de transformer le numéro en lien et de modifier la page.
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export default function RootLayout({

@@ -70,23 +70,42 @@ const tickets = [
 
 type Mode = "page" | "overlay" | "record";
 
+const START_DELAY = 250;
+const OVERLAY_LENGTH = 6300; // durée de l'intro avant le fondu vers la page
+
+// Heure de lancement de l'intro d'ouverture, gardée même si le composant est remonté :
+// l'intro reprend où elle en était au lieu de recommencer.
+let overlayStartedAt: number | null = null;
+
 export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?: () => void }) {
   const recording = mode === "record";
   const overlay = mode === "overlay";
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const exiting = useRef(false);
+  const onDoneRef = useRef(onDone);
   const [scale, setScale] = useState(1);
   const [run, setRun] = useState(0);
 
-  // Fin de l'intro (overlay) : fondu rapide vers la page, puis on la retire.
-  const exit = useCallback(() => {
-    const w = wrap.current;
-    if (!w || exiting.current) return;
-    exiting.current = true;
-    const a = w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease", fill: "forwards" });
-    a.onfinish = () => onDone?.();
+  useEffect(() => {
+    onDoneRef.current = onDone;
   }, [onDone]);
+
+  // Fin de l'intro (overlay) : fondu rapide vers la page, puis on la retire.
+  // Filet de sécurité : on termine même si l'événement de fin d'animation n'arrive pas.
+  const exit = useCallback(() => {
+    if (exiting.current) return;
+    exiting.current = true;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      onDoneRef.current?.();
+    };
+    const a = wrap.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease", fill: "forwards" });
+    if (a) a.onfinish = finish;
+    setTimeout(finish, 700);
+  }, []);
 
   useEffect(() => {
     // Paysage : toute la scène tient à l'écran. Portrait (téléphone) : on cadre sur le centre.
@@ -198,8 +217,23 @@ export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?
       (window as unknown as { __tempoStart?: () => void }).__tempoStart = start;
       return;
     }
-    const id = setTimeout(start, overlay ? 250 : 500);
-    const end = overlay ? setTimeout(exit, 250 + 6300) : undefined;
+    if (!overlay) {
+      const id = setTimeout(start, 500);
+      return () => clearTimeout(id);
+    }
+
+    // Intro d'ouverture : si elle a déjà démarré (composant remonté), on reprend au même point.
+    const now = performance.now();
+    if (overlayStartedAt === null) overlayStartedAt = now + START_DELAY;
+    const elapsed = now - overlayStartedAt;
+    const id = setTimeout(() => {
+      start();
+      if (elapsed > 0) {
+        stage.current?.getAnimations({ subtree: true }).forEach((a) => (a.currentTime = elapsed));
+        wrap.current?.getAnimations().forEach((a) => (a.currentTime = elapsed));
+      }
+    }, Math.max(0, -elapsed));
+    const end = setTimeout(exit, Math.max(0, OVERLAY_LENGTH - elapsed));
     return () => {
       clearTimeout(id);
       clearTimeout(end);
