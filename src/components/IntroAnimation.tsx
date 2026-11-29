@@ -68,13 +68,33 @@ const tickets = [
   { start: { l: 194, t: 514 }, mid: { l: 638, t: 501 }, end: bar(36.5, 47.5, 32, LAND), label: ["Terrasse 2", "3 × Limonade"], time: "01:00" },
 ];
 
-export function IntroAnimation({ recording = false }: { recording?: boolean }) {
+type Mode = "page" | "overlay" | "record";
+
+export function IntroAnimation({ mode = "page", onDone }: { mode?: Mode; onDone?: () => void }) {
+  const recording = mode === "record";
+  const overlay = mode === "overlay";
+  const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const exiting = useRef(false);
   const [scale, setScale] = useState(1);
   const [run, setRun] = useState(0);
 
+  // Fin de l'intro (overlay) : fondu rapide vers la page, puis on la retire.
+  const exit = useCallback(() => {
+    const w = wrap.current;
+    if (!w || exiting.current) return;
+    exiting.current = true;
+    const a = w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: "ease", fill: "forwards" });
+    a.onfinish = () => onDone?.();
+  }, [onDone]);
+
   useEffect(() => {
-    const fit = () => setScale(Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
+    // Paysage : toute la scène tient à l'écran. Portrait (téléphone) : on cadre sur le centre.
+    const fit = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      setScale(w >= h ? Math.min(w / 1920, h / 1080) : w / 760);
+    };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -88,7 +108,15 @@ export function IntroAnimation({ recording = false }: { recording?: boolean }) {
     const qa = (sel: string) => s.querySelectorAll(sel);
 
     // Fond : encre → crème pendant la mise au point.
-    fx(s, [{ backgroundColor: INK }, { backgroundColor: CREAM }], 1450, 850, EASE_IN_OUT);
+    fx(wrap.current, [{ backgroundColor: INK }, { backgroundColor: CREAM }], 1450, 850, EASE_IN_OUT);
+
+    // Téléphone (portrait) : on voit d'abord toute la salle, puis la caméra s'approche.
+    const vw = window.innerWidth;
+    if (vw < window.innerHeight) {
+      const far = `translate(-50%, -50%) scale(${vw / 1600})`;
+      const near = `translate(-50%, -50%) scale(${vw / 760})`;
+      fx(s, [{ transform: far }, { transform: near }], 1400, 1300, EASE_IN_OUT);
+    }
     fx(q("[data-glow]"), [{ opacity: 1 }, { opacity: 0 }], 1450, 700, "ease");
 
     // Scène 1 : les éléments entrent (une seule entrée par élément, légère montée).
@@ -170,16 +198,26 @@ export function IntroAnimation({ recording = false }: { recording?: boolean }) {
       (window as unknown as { __tempoStart?: () => void }).__tempoStart = start;
       return;
     }
-    const id = setTimeout(start, 500);
-    return () => clearTimeout(id);
-  }, [start, run, recording]);
+    const id = setTimeout(start, overlay ? 250 : 500);
+    const end = overlay ? setTimeout(exit, 250 + 6300) : undefined;
+    return () => {
+      clearTimeout(id);
+      clearTimeout(end);
+    };
+  }, [start, run, recording, overlay, exit]);
 
   return (
-    <div className="fixed inset-0 overflow-hidden" style={{ background: CREAM }}>
+    <div
+      ref={wrap}
+      data-intro-overlay={overlay ? "" : undefined}
+      className={`fixed inset-0 overflow-hidden ${overlay ? "z-[60]" : ""}`}
+      style={{ background: INK }}
+      aria-hidden={overlay ? "true" : undefined}
+    >
       <div
         ref={stage}
         className="absolute left-1/2 top-1/2 h-[1080px] w-[1920px] overflow-hidden"
-        style={{ background: INK, transform: `translate(-50%, -50%) scale(${scale})` }}
+        style={{ transform: `translate(-50%, -50%) scale(${scale})` }}
       >
         {/* Lueurs chaudes derrière la scène */}
         <div data-glow className="pointer-events-none absolute inset-0">
@@ -313,12 +351,20 @@ export function IntroAnimation({ recording = false }: { recording?: boolean }) {
         </div>
       </div>
 
-      {!recording && (
+      {mode === "page" && (
         <button
           onClick={() => setRun((n) => n + 1)}
           className="press fixed bottom-6 right-6 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-cream"
         >
           Rejouer
+        </button>
+      )}
+      {overlay && (
+        <button
+          onClick={exit}
+          className="press fixed bottom-6 right-6 rounded-full bg-[#fbf6ee]/90 px-5 py-2.5 text-sm font-medium text-ink ring-1 ring-[#e6d9c6]"
+        >
+          Passer l&apos;intro
         </button>
       )}
     </div>

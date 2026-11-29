@@ -5,6 +5,7 @@ import { Dish3D } from "@/components/Dish3D";
 import { ServiceFlow } from "@/components/ServiceFlow";
 import { MobileNav } from "@/components/MobileNav";
 import { StickyCta, PhoneIcon } from "@/components/StickyCta";
+import { IntroGate } from "@/components/IntroGate";
 import { contact, mailtoPilot, PRIMARY_CTA } from "@/lib/site";
 
 const nav = [
@@ -469,6 +470,7 @@ export default function Home() {
       </footer>
 
       <StickyCta />
+      <IntroGate />
     </>
   );
 }

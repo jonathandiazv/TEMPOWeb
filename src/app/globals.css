@@ -31,6 +31,19 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Intro d'ouverture : masquée si déjà vue, et pas de défilement pendant qu'elle joue. */
+html.intro-skip [data-intro-overlay] {
+  display: none;
+}
+html.intro-playing body {
+  overflow: hidden;
+}
+/* Les cartes du téléphone du haut de page attendent la fin de l'intro pour arriver. */
+html.intro-playing .notify-in,
+html.intro-playing .status-in {
+  animation-play-state: paused;
+}
+
 ::selection {
   background: var(--color-saffron);
   color: var(--color-ink);

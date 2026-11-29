@@ -12,5 +12,5 @@ export default async function IntroPage({
   searchParams: Promise<{ rec?: string }>;
 }) {
   const { rec } = await searchParams;
-  return <IntroAnimation recording={rec === "1"} />;
+  return <IntroAnimation mode={rec === "1" ? "record" : "page"} />;
 }
