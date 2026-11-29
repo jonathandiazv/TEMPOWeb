@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7 18 106 33" fill="none" stroke="#a8421f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Plateau : un trait fin -->
+  <path d="M10 48 H110" />
+  <!-- Assiette : surface plate + pied posé sur le plateau -->
+  <path d="M18 40 H66 M30 40 L34 46.5 H50 L54 40" />
+  <!-- Le plat, posé sur l'assiette -->
+  <path d="M30 36.5 H35 M39.5 36.5 H44.5 M49 36.5 H54 M36.5 32 H47.5" />
+  <!-- Verre posé sur le plateau -->
+  <path d="M79 22 L80.5 46.5 H94.5 L96 22" />
+</svg>

@@ -66,7 +66,7 @@ Undecided: prices and offer, legal entity and SIRET, contract and terms of sale,
 - A working product with a local demo (`/demo` in the TEMPO product repo) and real 3D models (`public/models/`).
 - **Founders**:
   - Jonathan Díaz-Vreys, co-founder. Data & BI engineer on a work-study programme at Grenoble École de Management (dashboards used by 350+ people), engineering student at Télécom Saint-Étienne, speaks 5 languages, grew up in El Salvador with Belgian roots. Portfolio: https://jonathandiazv.github.io/Jonathan-s-portfolio/ (photo: `assets/img/jonathan.png`, 200 px).
-  - Co-founder: **sales profile who has worked as a waiter**. Name, photo and bio still to be provided.
+  - Juan Serrano, co-founder: sales / restaurant-relations profile who **has worked in restaurants** (confirmed by Jonathan; not on his CV). Economics & management student at the University of Strasbourg; admin and management internships (Actinvision, Strasbourg; Electropolo, San Salvador); speaks French, Spanish and English. LinkedIn: https://www.linkedin.com/in/juan-serrano-rios/. No photo yet (initials shown).
 - Absent and never to be fabricated: customers, testimonials, case studies, press, logos of partner restaurants, figures for time saved.
 
 ## Product Principles

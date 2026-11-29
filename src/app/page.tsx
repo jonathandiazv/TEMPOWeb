@@ -331,21 +331,28 @@ export default function Home() {
               <article className="flex flex-col gap-5 py-8 sm:flex-row">
                 <div
                   aria-hidden="true"
-                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-sand text-muted ring-4 ring-sand"
+                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-terra font-display text-3xl font-semibold text-cream ring-4 ring-sand"
                 >
-                  <svg viewBox="0 0 24 24" className="h-10 w-10">
-                    <circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                    <path d="M5 19.5a7 7 0 0 1 14 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
+                  JS
                 </div>
                 <div>
-                  <h3 className="text-2xl font-semibold">Notre co-fondateur</h3>
+                  <h3 className="text-2xl font-semibold">Juan Serrano</h3>
                   <p className="text-terra">Co-fondateur · ancien serveur, relation restaurants</p>
                   <p className="mt-3 leading-relaxed text-muted">
-                    Il a fait le service en salle : il connaît le coup de feu de l&apos;intérieur. C&apos;est
-                    lui qui fait le lien avec votre équipe et s&apos;assure que TEMPO l&apos;aide vraiment.
-                    Sa présentation complète arrive très bientôt.
+                    Juan a travaillé en salle comme serveur : il connaît le coup de feu de l&apos;intérieur.
+                    C&apos;est lui qui fait le lien avec vous et votre équipe, et qui s&apos;assure que TEMPO
+                    vous aide vraiment. Étudiant en économie et gestion à l&apos;Université de Strasbourg,
+                    il connaît aussi le quotidien d&apos;une entreprise : factures, fournisseurs, stocks,
+                    planning. Il parle français, espagnol et anglais.
                   </p>
+                  <a
+                    href="https://www.linkedin.com/in/juan-serrano-rios/"
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-3 inline-block text-sm font-medium text-terra underline-offset-4 hover:underline"
+                  >
+                    Son profil LinkedIn
+                  </a>
                 </div>
               </article>
             </div>
