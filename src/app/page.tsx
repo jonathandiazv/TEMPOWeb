@@ -6,6 +6,7 @@ import { ServiceFlow } from "@/components/ServiceFlow";
 import { MobileNav } from "@/components/MobileNav";
 import { StickyCta, PhoneIcon } from "@/components/StickyCta";
 import { IntroGate } from "@/components/IntroGate";
+import { asset } from "@/lib/asset";
 import { contact, mailtoPilot, PRIMARY_CTA } from "@/lib/site";
 
 const nav = [
@@ -304,7 +305,7 @@ export default function Home() {
             <div className="divide-y divide-line border-y border-line">
               <article className="flex flex-col gap-5 py-8 sm:flex-row">
                 <Image
-                  src="/founders/jonathan.png"
+                  src={asset("/founders/jonathan.png")}
                   alt="Jonathan Díaz-Vreys"
                   width={96}
                   height={96}
@@ -332,7 +333,7 @@ export default function Home() {
               </article>
               <article className="flex flex-col gap-5 py-8 sm:flex-row">
                 <Image
-                  src="/founders/juan.jpg"
+                  src={asset("/founders/juan.jpg")}
                   alt="Juan Serrano"
                   width={96}
                   height={96}

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { asset } from "@/lib/asset";
 
 const dishes = [
-  { id: "burger", label: "Burger maison", src: "/models/burger.glb" },
-  { id: "tarte", label: "Tarte du jour", src: "/models/tarte.glb" },
+  { id: "burger", label: "Burger maison", src: asset("/models/burger.glb") },
+  { id: "tarte", label: "Tarte du jour", src: asset("/models/tarte.glb") },
 ];
 
 declare module "react" {
