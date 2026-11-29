@@ -40,11 +40,6 @@ html.intro-skip [data-intro-overlay] {
 html.intro-playing body {
   overflow: hidden;
 }
-/* Les cartes du téléphone du haut de page attendent la fin de l'intro pour arriver. */
-html.intro-playing .notify-in,
-html.intro-playing .status-in {
-  animation-play-state: paused;
-}
 
 ::selection {
   background: var(--color-saffron);
@@ -92,28 +87,6 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
-/* Moment signature du hero : la commande arrive chez le serveur, puis passe en cuisine. */
-@keyframes notify-in {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.96);
-    filter: blur(4px);
-  }
-}
-@keyframes status-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-    filter: blur(3px);
-  }
-}
-.notify-in {
-  animation: notify-in 520ms var(--ease-out) 450ms both;
-}
-.status-in {
-  animation: status-in 460ms var(--ease-out) 1250ms both;
-}
-
 /* Barre d'action mobile : entre par le bas (ease-out), sort plus vite. */
 .sticky-cta {
   transform: translateY(100%);
@@ -144,19 +117,6 @@ details > summary::-webkit-details-marker {
   animation: menu-in 180ms var(--ease-out);
 }
 
-@keyframes pulse-soft {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-.pulse-soft {
-  animation: pulse-soft 1.6s ease-in-out infinite;
-}
-
 @keyframes fade-only {
   from {
     opacity: 0;
@@ -176,13 +136,5 @@ details > summary::-webkit-details-marker {
   }
   .menu-in {
     animation-name: fade-only;
-  }
-  .notify-in,
-  .status-in {
-    animation-name: fade-only;
-    animation-duration: 300ms;
-  }
-  .pulse-soft {
-    animation: none;
   }
 }

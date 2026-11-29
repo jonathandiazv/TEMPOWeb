@@ -52,28 +52,6 @@ export function PhoneMockup() {
           </div>
         </div>
       </div>
-
-      {/* 1. La commande arrive chez le serveur */}
-      <div className="notify-in absolute -right-4 -top-8 w-40 sm:top-5 rounded-2xl bg-white p-3 shadow-[0_12px_28px_-8px_rgb(35_28_24/0.3)] ring-1 ring-line sm:-right-16 sm:w-48">
-        <p className="flex items-center gap-2 text-xs font-medium text-terra">
-          <span className="pulse-soft h-2 w-2 rounded-full bg-terra" />
-          Nouvelle commande
-        </p>
-        <p className="mt-1 text-sm font-medium">Table 12 · 3 plats</p>
-        <div className="mt-2 flex gap-1.5 text-xs">
-          <span className="flex-1 rounded-lg bg-sage py-1 text-center text-white">Accepter</span>
-          <span className="flex-1 rounded-lg bg-sand py-1 text-center">Refuser</span>
-        </div>
-      </div>
-
-      {/* 2. Puis elle part en cuisine */}
-      <div className="status-in absolute -bottom-6 -left-3 w-44 rounded-2xl bg-white p-3 shadow-[0_12px_28px_-8px_rgb(35_28_24/0.3)] ring-1 ring-line sm:-left-14">
-        <p className="text-xs text-muted">Cuisine</p>
-        <p className="text-sm font-medium">Risotto aux cèpes</p>
-        <p className="mt-1 inline-block rounded-full bg-saffron/30 px-2 py-0.5 text-xs font-medium">
-          En préparation
-        </p>
-      </div>
     </div>
   );
 }
